@@ -1,22 +1,30 @@
 {
- "name": "나의 독서 여정",
- "short_name": "독서 여정",
- "start_url": "journey.html",
+ "id": "journey.html",
+ "name": "책미사",
+ "short_name": "책미사",
+ "start_url": "app.html",
  "scope": "./",
  "display": "standalone",
+ "description": "홈페이지·너머·밤의 서재·바인더를 한 아이콘에서",
  "background_color": "#f7f5f0",
  "theme_color": "#1f5560",
  "lang": "ko",
  "icons": [
   {
-   "src": "apple-touch-icon.png",
-   "sizes": "180x180",
+   "src": "app-icon-192.png",
+   "sizes": "192x192",
    "type": "image/png"
   },
   {
-   "src": "icon-512.png",
+   "src": "app-icon-512.png",
    "sizes": "512x512",
    "type": "image/png"
+  },
+  {
+   "src": "app-icon-mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
  ]
 }

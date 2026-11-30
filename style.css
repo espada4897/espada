@@ -2391,3 +2391,7 @@ footer { color: var(--muted); font-size: .82rem; border-top: 1px solid var(--lin
 .qp-next { margin: 0 0 32px; padding: 20px; background: var(--accent-soft); border-radius: var(--r-card); }
 .qp-next-t { margin: 4px 0; font-size: var(--fs-lg, 19px); font-weight: 700; }
 .qp-next-s { margin: 0 0 12px; color: var(--muted); }
+
+/* 11/30 메뉴 끝 '📲 앱'(책미사 앱 첫 화면 app.html) */
+.nav a.nav-app { color: var(--accent); border: 1.5px solid currentColor; border-radius: 999px; padding: 2px 12px; font-weight: 600; }
+.nav a.nav-app:hover { color: var(--accent); background: var(--accent-soft); }

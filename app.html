@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>책미사</title>
+<!-- 11/30 책미사 앱 첫 화면(chaekmisa.com/app.html). build_site.py가 대문자 주석 자리(NEXT·OGV·GOAT·SEOJAE_API)를 채워 github/app.html로 쓴다.
+     홈 화면 '책미사' 아이콘(my.webmanifest)을 누르면 여기부터 열린다. 문 넷 = 홈페이지·너머·밤의 서재·바인더 + 나의 독서 여정 줄. -->
+<meta name="description" content="책미사 앱 하나로 홈페이지·너머·밤의 서재·바인더를 엽니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="책미사 앱">
+<meta property="og:description" content="홈 화면에 책미사 하나만 두면 홈페이지·너머·밤의 서재·바인더가 모두 열립니다.">
+<meta property="og:url" content="https://chaekmisa.com/app.html">
+<meta property="og:image" content="https://chaekmisa.com/og.png?v=7129986d">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://chaekmisa.com/app.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="app-icon-180.png">
+<link rel="manifest" href="my.webmanifest">
+<meta name="theme-color" content="#1f5560">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="책미사">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script data-goatcounter="https://espada.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&display=swap">
+<style>
+:root{--bg:#f7f5f0;--fg:#1b1f22;--muted:#626a6f;--line:#e6e0d5;--card:#fff;--teal:#1f5560;--teal-soft:#e2ecea;--note:#fff7e6;--note-line:#ecd9ad;
+  --display:'Nanum Myeongjo',serif;--body:Pretendard,'Malgun Gothic',sans-serif;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;word-break:keep-all}
+img{max-width:100%}[hidden]{display:none!important}
+.page{max-width:520px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 40px}
+.head{display:flex;align-items:center;gap:12px;padding-top:6px}
+.head img{width:42px;height:42px;border-radius:11px}
+.head b{font:800 21px var(--display);color:var(--teal)}
+.head a{margin-left:auto;font-size:13px;color:var(--muted);text-decoration:none}
+.motto{margin:16px 0 0;font:800 30px/1.3 var(--display);letter-spacing:-.01em}
+.install{margin-top:18px;background:var(--note);border:1px solid var(--note-line);border-radius:16px;padding:14px 16px;display:grid;gap:8px}
+.install p{margin:0;font-size:14px}
+.install button{justify-self:start;font:600 14px var(--body);color:#fff;background:var(--teal);border:0;border-radius:999px;padding:9px 18px;cursor:pointer}
+.install button:focus-visible{outline:2px solid #9a6f22;outline-offset:2px}
+.install small{color:var(--muted);font-size:12.5px}
+.next{margin-top:16px}
+.next a{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;text-decoration:none;color:var(--fg);background:var(--teal-soft);border-radius:14px;padding:11px 14px;font-size:14px}
+.next a span{font-weight:600;color:var(--teal);font-size:12px;letter-spacing:.04em}
+.next a em{font-style:normal;margin-left:auto;color:var(--teal);font-size:13px;font-weight:600}
+.doors{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.door{display:block;text-decoration:none;color:#fff;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:2.3/1;background:#0b1518 center 25%/cover no-repeat}
+.door:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000c 0,#0008 52%,#0000 85%)}
+.door .t{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;display:flex;gap:12px;align-items:center}
+.door .t img{width:42px;height:42px;border-radius:11px;flex:none;box-shadow:0 2px 8px #0006}
+.door .t div{min-width:0}
+.door h2{margin:0;font:800 19px/1.2 var(--display)}
+.door p{margin:3px 0 0;font-size:12.5px;line-height:1.4;opacity:.9}
+.live{position:absolute;top:12px;right:12px;z-index:1;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:#f0aa50;color:#2a1a05}
+.mine{margin-top:12px;display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;color:var(--fg)}
+.mine b{font-weight:600}.mine span{color:var(--muted);font-size:13px}.mine i{margin-left:auto;font-style:normal;color:var(--teal);font-weight:600}
+.foot{margin-top:18px;text-align:center;font-size:12.5px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.door{transition:transform .15s}.door:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head"><img src="app-icon-192.png" alt=""><b>책미사</b><a href="./" target="_blank" rel="noopener">홈페이지 →</a></div>
+  <h1 class="motto">독서모임이 아니다.<br>책미사다.</h1>
+
+  <div class="install" id="install">
+    <p><b>홈 화면에 책미사 하나만 두세요.</b> 네 곳이 모두 여기서 열립니다.</p>
+    <button type="button" id="installBtn" hidden>홈 화면에 설치</button>
+    <small id="howAndroid">갤럭시: 크롬으로 열어 위 ‘홈 화면에 설치’ 또는 크롬 메뉴 ⋮ → ‘홈 화면에 추가’</small>
+    <small id="howIos" hidden>아이폰: 사파리 아래 공유 버튼 → ‘홈 화면에 추가’</small>
+    <small id="howInApp" hidden>카톡 안에서는 설치가 안 됩니다. 오른쪽 아래 ⋯ → ‘다른 브라우저로 열기’ 뒤 설치해 주세요.</small>
+  </div>
+
+  <div class="next" id="next"><a href="join.html?pick=2026-12-05#pick" target="_blank" rel="noopener" data-at="2026-12-05T21:00:00+09:00" hidden><span>다음 모임</span>12/5(토) 21:00 · 문학산책 《달과 6펜스》<em>신청 →</em></a><a href="join.html?pick=2026-12-12#pick" target="_blank" rel="noopener" data-at="2026-12-12T21:00:00+09:00" hidden><span>다음 모임</span>12/12(토) 21:00 · 지정독서 《러브 머신》<em>신청 →</em></a><a href="join.html?pick=2026-12-19#pick" target="_blank" rel="noopener" data-at="2026-12-19T21:00:00+09:00" hidden><span>다음 모임</span>12/19(토) 21:00 · 경제독서 《브레이크넥》<em>신청 →</em></a><a href="join.html?pick=2026-12-26#pick" target="_blank" rel="noopener" data-at="2026-12-26T21:00:00+09:00" hidden><span>다음 모임</span>12/26(토) 21:00 · 지정독서 《드디어 만나는 천문학 수업》<em>신청 →</em></a></div>
+
+  <ul class="doors">
+    <li><a class="door" href="./" target="_blank" rel="noopener" style="background-image:url(og.png?v=7129986d)"><div class="t"><img src="app-icon-192.png" alt=""><div><h2>책미사 홈페이지</h2><p>모임 일정 · 후기 · 함께 읽은 책</p></div></div></a></li>
+    <li><a class="door" href="https://world.chaekmisa.com/" target="_blank" rel="noopener" style="background-image:url(https://world.chaekmisa.com/og.jpg?v=4)"><div class="t"><img src="https://world.chaekmisa.com/apple-touch-icon.png?v=2" alt=""><div><h2>책미사 너머</h2><p>읽은 책이 별이 되고, 읽은 만큼 땅이 생깁니다</p></div></div></a></li>
+    <li><a class="door" href="https://world.chaekmisa.com/seojae/" target="_blank" rel="noopener" style="background-image:url(https://world.chaekmisa.com/seojae/og.jpg?v=2)"><span class="live" id="seoLive" hidden></span><div class="t"><img src="https://world.chaekmisa.com/seojae/icon-192.png" alt=""><div><h2>밤의 서재</h2><p>등불을 들고 들어와 25분 같이 읽어요</p></div></div></a></li>
+    <li><a class="door" href="https://world.chaekmisa.com/binder/" target="_blank" rel="noopener" style="background-image:url(https://world.chaekmisa.com/binder/og.jpg?v=1)"><div class="t"><img src="https://world.chaekmisa.com/binder/icon-192.png" alt=""><div><h2>책미사 바인더</h2><p>함께 읽은 책, 모임에 온 날이 카드가 됩니다</p></div></div></a></li>
+  </ul>
+
+  <a class="mine" href="journey.html" target="_blank" rel="noopener"><div><b>나의 독서 여정</b><br><span>다 읽은 책을 담는 내 달력</span></div><i>→</i></a>
+
+  <div class="foot">2019년부터 · 모임당 5,000원 · 청강 환영</div>
+</div>
+<script>
+// 다음 모임: 남은 모임 중 지금보다 뒤인 첫 하나만
+(function(){ const now=Date.now(); let shown=false;
+  document.querySelectorAll('#next a[data-at]').forEach(a=>{ if(!shown && Date.parse(a.dataset.at)+3*3600e3>now){ a.hidden=false; shown=true; } });
+  if(!shown) document.getElementById('next').hidden=true; })();
+// 설치 칸: 설치해서 연 화면이면 숨김. 크롬(안드로이드·PC)은 버튼, 아이폰은 안내, 카톡 안 브라우저는 다른 브라우저로
+(function(){ const box=document.getElementById('install'), btn=document.getElementById('installBtn');
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(standalone){ box.hidden=true; return; }
+  const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);
+  if(inApp){ document.getElementById('howInApp').hidden=false; document.getElementById('howAndroid').hidden=true; return; }
+  if(ios){ document.getElementById('howIos').hidden=false; document.getElementById('howAndroid').hidden=true; }
+  let ev=null; addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); ev=e; btn.hidden=false; });
+  btn.onclick=async()=>{ if(!ev) return; ev.prompt(); const r=await ev.userChoice; if(r.outcome==='accepted'){ btn.hidden=true; } ev=null; };
+  addEventListener('appinstalled',()=>{ box.hidden=true; }); })();
+// 밤의 서재 '○명 읽는 중'(서재 서버가 chaekmisa.com을 허락했을 때만 보임)
+(function(){ const API="https://chaekmisa-seojae.espada4897.workers.dev", el=document.getElementById('seoLive'); if(!API) return;
+  const up=()=>{ if(document.hidden) return; fetch(API.replace(/\/$/,'')+'/state').then(r=>r.json()).then(s=>{ const n=new Set((s.now||[]).map(x=>x.who)).size;
+    el.hidden=!n; if(n) el.textContent='지금 '+n+'명 읽는 중'; }).catch(()=>{}); };
+  up(); setInterval(up,60000); document.addEventListener('visibilitychange',up); })();
+</script>
+</body>
+</html>
