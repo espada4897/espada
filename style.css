@@ -2507,3 +2507,17 @@ footer { color: var(--muted); font-size: .82rem; border-top: 1px solid var(--lin
 .hr-sp img { width: calc(var(--L) * var(--r)); height: var(--L); transform: translateY(calc(var(--L) * var(--r))) rotate(-90deg); }
 .hr-tower { gap: 4px; }
 @media (max-width: 480px) { .hr-brick.book { --L: 170px; } }
+/* 12/26 회원이 남긴 한 줄: 카드 맨 위 큰 인용 + 달력 칸 점 + 그날 펼침 */
+.hr-quote { margin: 26px 0 8px; padding: 0 0 0 clamp(16px, 3vw, 28px); border-left: 4px solid var(--hr-gold); }
+.hr-quote blockquote { margin: 0; font-family: var(--font-display); font-size: clamp(20px, 2.4vw, 27px); line-height: 1.5; font-weight: 700; color: var(--ink); max-width: 36em; }
+.hr-quote blockquote span { display: block; font-family: var(--font-body); font-size: 14px; color: var(--hr-read); font-weight: 700; margin-bottom: 4px; }
+.hr-quote p { margin: 12px 0 0; font-size: 17px; color: var(--ink); }
+.hr-quote figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.hr-cal button.l::after { content: ""; position: absolute; right: 5px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--hr-gold); box-shadow: 0 0 0 2px #fff; }
+.hr-key .dot::before { background: var(--hr-gold); border-radius: 50%; }
+.hr-lines { display: grid; gap: 12px; margin-top: 14px; }
+.hr-lines figure { margin: 0; padding: 14px 16px; border-radius: 8px; background: var(--surface); border-left: 3px solid var(--hr-gold); }
+.hr-lines blockquote { margin: 0 0 8px; font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 1.6; }
+.hr-lines blockquote b { font-family: var(--font-body); color: var(--hr-read); font-size: 13px; }
+.hr-lines p { margin: 0; font-size: 15px; line-height: 1.7; white-space: pre-line; color: var(--ink); }
+.hr-lines figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
