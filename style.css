@@ -2491,3 +2491,13 @@ footer { color: var(--muted); font-size: .82rem; border-top: 1px solid var(--lin
 .hr-brick { max-width: 100%; box-sizing: border-box; }
 .hr-hero .wrap > *, .hr-ghead > *, .hr-gbody > * { min-width: 0; }
 .hr-hero, .hr-gen, .hr-how, .hr-next { overflow-x: clip; }
+/* 12/26 책등 그림이 있는 기수: 벽돌 대신 옆으로 누운 책(책등 그림을 왼쪽으로 90도 돌림, 위쪽이 왼쪽) */
+.hr-brick { --bh: 42px; }
+.hr-brick.book { background: none; box-shadow: none; padding: 0; gap: 12px; justify-content: flex-start; overflow: visible; }
+.hr-sp { position: relative; flex: none; height: var(--bh); width: calc(var(--bh) / var(--r)); border-radius: 2px; box-shadow: 0 3px 0 #2a2135; }
+.hr-sp img { position: absolute; left: 0; top: 0; width: var(--bh); height: calc(var(--bh) / var(--r)); max-width: none; transform-origin: top left; transform: translateY(var(--bh)) rotate(-90deg); border-radius: 2px; }
+.hr-brick.book em { margin-left: 4px; }
+.hr-brick.book[aria-pressed=true] { background: none; box-shadow: none; color: var(--hr-gold); }
+.hr-brick.book[aria-pressed=true] em { color: var(--hr-gold); }
+.hr-brick.book[aria-pressed=true] .hr-sp { outline: 3px solid var(--hr-gold); outline-offset: 2px; }
+@media (max-width: 480px) { .hr-brick { --bh: 38px; } }
