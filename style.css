@@ -2521,3 +2521,29 @@ footer { color: var(--muted); font-size: .82rem; border-top: 1px solid var(--lin
 .hr-lines blockquote b { font-family: var(--font-body); color: var(--hr-read); font-size: 13px; }
 .hr-lines p { margin: 0; font-size: 15px; line-height: 1.7; white-space: pre-line; color: var(--ink); }
 .hr-lines figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
+/* 12/26 달력은 한 달씩 넘겨 보기 + 회원 한 줄 모음(닉네임으로 골라 보기) */
+.hr-mhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.hr-mhead b { font-size: 19px; }
+.hr-mhead button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+.hr-mhead button:disabled { opacity: .3; cursor: default; }
+.hr-cal .gap { display: block; }
+.hr-golines { margin-top: 12px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--hr-gold); color: var(--hr-goldink); font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.hr-all { margin-top: clamp(32px, 5vw, 56px); padding-top: 28px; border-top: 2px solid var(--ink); }
+.hr-allhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.hr-allhead h3 { margin: 0; }
+.hr-allhead p { margin: 0; color: var(--muted); font-size: 14px; }
+.hr-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
+.hr-chips button { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; }
+.hr-chips button[aria-pressed=true] { background: var(--hr-plum); border-color: var(--hr-plum); color: #fff; }
+.hr-groups { display: grid; gap: 22px; }
+.hr-grp { scroll-margin-top: 80px; border-radius: 10px; }
+.hr-grp header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.hr-grp header b { font-family: var(--font-display); font-size: 20px; }
+.hr-grp header span { color: var(--muted); font-size: 15px; }
+.hr-tocal { margin-left: auto; border: 0; background: none; color: var(--hr-read); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: underline; min-height: 32px; }
+.hr-grp .hr-lines { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); margin-top: 0; }
+.hr-lines figcaption { margin: 0 0 8px; color: var(--ink); font-size: 14px; font-weight: 400; }
+.hr-lines figcaption b { font-weight: 800; color: var(--hr-read); }
+.hr-lines figure { background: var(--hr-soft); }
+@media (prefers-reduced-motion: no-preference) { .hr-grp.flash { animation: hrflash 1.6s ease-out; } @keyframes hrflash { from { background: #f6d790; } to { background: transparent; } } }
+.hr-grp { padding: 0; margin: 0; min-height: 0; }
