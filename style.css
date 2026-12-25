@@ -2501,3 +2501,9 @@ footer { color: var(--muted); font-size: .82rem; border-top: 1px solid var(--lin
 .hr-brick.book[aria-pressed=true] em { color: var(--hr-gold); }
 .hr-brick.book[aria-pressed=true] .hr-sp { outline: 3px solid var(--hr-gold); outline-offset: 2px; }
 @media (max-width: 480px) { .hr-brick { --bh: 38px; } }
+/* 12/26 누운 책은 길이를 같게, 두께(책등 그림 너비 ÷ 높이)로 차이를 — 벽돌책이 두껍게 보이도록 */
+.hr-brick.book { --L: 230px; height: auto; min-height: 22px; }
+.hr-sp { width: var(--L); height: calc(var(--L) * var(--r)); }
+.hr-sp img { width: calc(var(--L) * var(--r)); height: var(--L); transform: translateY(calc(var(--L) * var(--r))) rotate(-90deg); }
+.hr-tower { gap: 4px; }
+@media (max-width: 480px) { .hr-brick.book { --L: 170px; } }
