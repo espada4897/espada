@@ -62,7 +62,7 @@ html { scroll-behavior: smooth; }
   </div>
 
 </header>
-<div class="nextbar" hidden><div class="wrap"><a class="nb-item" href="join.html?pick=2026-12-26#pick" data-at="2026-12-26T21:00:00+09:00" hidden><span class="nb-label">다음 모임</span><b class="nb-d"></b><span class="nb-what">12/26(토) 21:00 · 지정독서 《러브 머신》</span><span class="nb-go">신청하기 →</span></a></div></div>
+
 
 <main>
   <section class="page" id="join">
@@ -99,54 +99,7 @@ html { scroll-behavior: smooth; }
           <div><dt>나눠 읽는 책</dt><dd>#2만 와도 됨</dd></div>
         </dl>
       </div>
-      <div class="pick" id="pick" data-fee="5000" data-kakao="https://open.kakao.com/o/gfiuxgRh">
-        <div class="pick-head"><h3>이달의 책 고르기</h3><p>관심 가는 책만 골라 신청하세요. 한 권이면 충분합니다.</p></div>
-        <ul class="pick-list"><li style="--c:var(--s-pick)"><label><input type="checkbox" data-date="2026-12-26" data-msg="12/26(토) 21:00 지정독서 《러브 머신》"><span class="pick-when">12월 26일(토) 21:00</span><span class="pick-book"><small>지정독서</small>러브 머신</span><span class="pick-fee">5,000원</span></label></li></ul>
-        <div class="pick-foot">
-          <label class="pick-audit"><input type="checkbox" id="pick-audit"> 처음이라 청강으로 참여합니다</label>
-          <p class="pick-total" aria-live="polite">고른 책 <b class="pick-n">0</b>권 · 예상 참가비 <b class="pick-sum">0</b>원</p>
-          <button type="button" class="btn primary pick-go" disabled>신청 문구 복사하고 오픈카톡 열기</button>
-        </div>
-        <p class="pick-note">톡방에 붙여 넣으면 신청 끝입니다. 바꾸거나 취소할 때도 톡방에 남겨 주세요. 참가비는 모임 전에 계좌이체로 보내 주세요.</p>
-        <div class="pick-done" hidden>
-          <p><b>신청 문구를 복사했습니다.</b> 톡방에 붙여 넣어 주세요.</p>
-          <textarea class="pick-text" readonly rows="5" aria-label="신청 문구"></textarea>
-          <p class="pick-help">붙여 넣기가 안 되면 위 글을 길게 눌러 복사하세요. 톡방이 열리지 않았다면 <a href="https://open.kakao.com/o/gfiuxgRh" target="_blank" rel="noopener">여기를 눌러 톡방 열기</a></p>
-        </div>
-      </div>
-      <script>
-(() => {
-  const box = document.querySelector(".pick");
-  if (!box) return;
-  const fee = +box.dataset.fee, checks = [...box.querySelectorAll(".pick-list input[type=checkbox]")];
-  const go = box.querySelector(".pick-go"), done = box.querySelector(".pick-done");
-  const update = () => {
-    const n = checks.filter(c => c.checked).length;
-    box.querySelector(".pick-n").textContent = n;
-    box.querySelector(".pick-sum").textContent = (n * fee).toLocaleString("ko-KR");
-    go.disabled = !n;
-  };
-  checks.forEach(c => c.addEventListener("change", update));
-  const want = (new URLSearchParams(location.search).get("pick") || "").split(",");
-  checks.forEach(c => { if (want.includes(c.dataset.date)) c.checked = true; });
-  // 누르는 순간 바로 복사하고 톡방을 연다(복사가 끝난 뒤에 열면 팝업으로 막힌다).
-  // 카톡 안 브라우저처럼 복사가 막히는 곳을 위해 문구를 화면에도 보여 준다.
-  go.addEventListener("click", () => {
-    const picked = checks.filter(c => c.checked);
-    const audit = document.getElementById("pick-audit");
-    const text = "[책미사 참가 신청]\n" + picked.map(c => "· " + c.dataset.msg).join("\n")
-      + (audit && audit.checked ? "\n(처음이라 청강으로 참여합니다)" : "")
-      + "\n참가비 " + (picked.length * fee).toLocaleString("ko-KR") + "원은 모임 전에 보내겠습니다.";
-    const area = box.querySelector(".pick-text");
-    area.value = text; done.hidden = false;
-    area.focus(); area.select();
-    try { document.execCommand("copy"); } catch (err) {}
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(() => {});
-    window.open(box.dataset.kakao, "_blank", "noopener");
-  });
-  update();
-})();
-</script>
+      
       <div class="faq" id="faq">
         <h2>자주 묻는 질문</h2>
         <details><summary>매달 모든 책을 읽어야 하나요?</summary><p>아니요. 한 달에 3~4권을 함께 읽지만, 관심 가는 책 한 권만 골라 참여해도 충분합니다. 참가비는 참여한 모임만큼, 모임당 5,000원입니다.</p></details>
