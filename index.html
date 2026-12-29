@@ -347,13 +347,19 @@ html { scroll-behavior: smooth; }
   if (!feats.length) document.querySelectorAll(".feature-fallback").forEach(f => f.hidden = false);
   const meets = document.querySelector(".meets");
   if (meets && !meets.querySelector(".meet:not([hidden])")) meets.closest("section").hidden = true;
-  // 이달의 일정: 보는 날짜의 달(없으면 그 전 가장 최근 달)
+  // 이달의 일정: 보는 날짜의 달(없으면 그 전 가장 최근 달).
+  // 12/29 에스파다: 이번 달 모임이 다 끝났으면 다음 달로 넘긴다(다음 달 포스터나 모임이 있을 때만)
   const months = [...document.querySelectorAll("[data-month]")].map(e => e.dataset.month);
-  const cur = iso.slice(0, 7), pick = months.filter(k => k <= cur).pop() || months[0];
+  const keyOf = n => { const d = new Date(now.getFullYear(), now.getMonth() + n, 1);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); };
+  const left = [...document.querySelectorAll("[data-date]:not([hidden])")].map(e => (e.dataset.date || "").slice(0, 7));
+  const moveOn = !left.includes(iso.slice(0, 7)) && (left.includes(keyOf(1)) || months.includes(keyOf(1)));
+  const base = moveOn ? 1 : 0;
+  const cur = keyOf(base), pick = months.filter(k => k <= cur).pop() || months[0];
   document.querySelectorAll("[data-month]").forEach(e => e.hidden = e.dataset.month !== pick);
   const mt = document.querySelector(".month-title"); if (mt && pick) mt.textContent = (+pick.slice(5)) + "월 일정";
   // 첫 화면: 이번 달 포스터가 있으면 그것을 보이고, 다음 모임 꼬리표를 옮겨 단다
-  const mf = document.querySelector('.feature-month[data-month="' + iso.slice(0, 7) + '"]');
+  const mf = document.querySelector('.feature-month[data-month="' + cur + '"]');
   document.querySelectorAll(".feature-month").forEach(f => f.hidden = f !== mf);
   if (mf) {
     const near = document.querySelector(".feature[data-date]:not([hidden])");
@@ -361,8 +367,7 @@ html { scroll-behavior: smooth; }
     if (near) { tag.innerHTML = near.querySelector(".tag").innerHTML; near.hidden = true; } else tag.hidden = true;
     document.querySelectorAll(".feature-fallback").forEach(f => f.hidden = true);
     // 지난 달·이번 달·다음 달 포스터 넘기기(‹ ›, 달 이름, 휴대폰은 옆으로 밀기)
-    const shift = n => { const d = new Date(now.getFullYear(), now.getMonth() + n, 1);
-      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); };
+    const shift = n => keyOf(base + n);
     const win = [shift(-1), cur, shift(1)].map(k => document.querySelector('.feature-month[data-month="' + k + '"]')).filter(Boolean);
     const nav = document.querySelector(".mf-nav"), flip = mf.closest(".month-flip");
     if (nav) nav.hidden = false;
