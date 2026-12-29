@@ -2474,6 +2474,8 @@ footer { color: var(--muted); font-size: .82rem; border-top: 1px solid var(--lin
 .hr-next ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .hr-next li { padding: 14px 18px; border-radius: 10px; background: #f6d790; font-weight: 600; }
 .hr-next li span { display: block; font-weight: 400; font-size: 14px; }
+.hr-nplan { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.hr-nplan img { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
 .hr-dlg { border: 0; padding: 0; max-width: min(94vw, 900px); background: transparent; }
 .hr-dlg::backdrop { background: rgba(18, 14, 23, .9); }
 .hr-dlg img { display: block; max-height: 84vh; width: auto; max-width: 100%; border-radius: 8px; }
